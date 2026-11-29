@@ -61,9 +61,11 @@ class ConnectionsTest extends TestCase
         $this->useTenant();
         $product = TenantProduct::create(['name' => 'Laptop']);
 
+        $image = $this->image();
+
         try {
-            DB::connection('tenant')->transaction(function () use ($product) {
-                $product->file('gallery')->add($this->image());
+            DB::connection('tenant')->transaction(function () use ($product, $image) {
+                $product->file('gallery')->add($image);
 
                 throw new RuntimeException('Later failure');
             });
