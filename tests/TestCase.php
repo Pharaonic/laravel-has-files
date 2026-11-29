@@ -83,7 +83,7 @@ abstract class TestCase extends Orchestra
         ];
     }
 
-    protected function engine(): string
+    public function engine(): string
     {
         return getenv('FILES_DB') ?: 'sqlite';
     }
@@ -132,7 +132,7 @@ abstract class TestCase extends Orchestra
         return $this->temporaryFiles[] = $path;
     }
 
-    protected function image(string $name = 'photo.jpg', int $width = 800, int $height = 600): UploadedFile
+    public function image(string $name = 'photo.jpg', int $width = 800, int $height = 600): UploadedFile
     {
         if (! extension_loaded('gd')) {
             $this->markTestSkipped('The gd extension is not loaded.');
@@ -160,12 +160,12 @@ abstract class TestCase extends Orchestra
         return new UploadedFile($path, $name, null, null, true);
     }
 
-    protected function pdf(string $name = 'manual.pdf'): UploadedFile
+    public function pdf(string $name = 'manual.pdf'): UploadedFile
     {
         return $this->realFile($name, "%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\ntrailer\n<< /Root 1 0 R >>\n%%EOF\n");
     }
 
-    protected function text(string $name = 'notes.txt', string $content = "Some plain notes.\n"): UploadedFile
+    public function text(string $name = 'notes.txt', string $content = "Some plain notes.\n"): UploadedFile
     {
         return $this->realFile($name, $content);
     }

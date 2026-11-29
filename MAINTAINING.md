@@ -8,7 +8,7 @@ Attach files to Eloquent models through declared fileables: single or ordered mu
 
 ## Supported Laravel lines
 
-One branch per Laravel major, from `6.x` to the newest major. Each line's PHP range, `illuminate/*` constraint, and tools follow the Pharaonic Laravel line table. `6.x` runs PHPUnit; later lines run Pest.
+One branch per Laravel major, from `6.x` to the newest major. Each line's PHP range, `illuminate/*` constraint, and tools follow the Pharaonic Laravel line table. `6.x` runs PHPUnit, because Pest cannot install on Laravel 6; later lines run Pest.
 
 Releases 1.x–3.x supported Laravel 6+ and 10+. The `N.x` lines replace them; 3.x receives no further releases. 6.0.0 is a redesign with no upgrade path from 3.x or Has Images: no 3.x table, data or API is carried over.
 
