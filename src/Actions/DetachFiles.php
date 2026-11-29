@@ -48,7 +48,9 @@ final class DetachFiles
     private static function deleteUnused(int $id): void
     {
         (new Upload)->getConnection()->transaction(function () use ($id) {
-            $upload = Upload::query()->whereKey($id)->lockForUpdate()->first();
+            $query = Upload::query()->whereKey($id);
+            $query->getQuery()->lockForUpdate();
+            $upload = $query->first();
 
             if ($upload instanceof Upload && ! UploadUsage::exists($id)) {
                 $upload->delete();
