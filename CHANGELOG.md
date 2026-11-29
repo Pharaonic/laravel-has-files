@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## 12.0.0 - Unreleased
+## 12.0.0 - 2026-11-29
 
 `12.x` supports Laravel 12 on PHP 8.2, 8.3, 8.4 and 8.5.
 
@@ -12,7 +12,7 @@ All notable changes to this project will be documented in this file.
 - Requires `pharaonic/laravel-uploader` `^12.2.1`.
 - The same API, configuration, migration, behavior and Laravel Boost resources as 11.0.0.
 
-## 11.0.0 - Unreleased
+## 11.0.0 - 2026-11-29
 
 `11.x` supports Laravel 11 on PHP 8.2, 8.3 and 8.4.
 
@@ -22,7 +22,7 @@ All notable changes to this project will be documented in this file.
 - Requires `pharaonic/laravel-uploader` `^11.2.1`.
 - The same API, configuration, migration, behavior and Laravel Boost resources as 10.0.0.
 
-## 10.0.0 - Unreleased
+## 10.0.0 - 2026-11-29
 
 `10.x` supports Laravel 10 on PHP 8.1, 8.2 and 8.3.
 
@@ -36,7 +36,7 @@ All notable changes to this project will be documented in this file.
 - Requires `pharaonic/laravel-uploader` `^10.2.1`.
 - The same API, configuration, migration and behavior as 9.0.0.
 
-## 9.0.0 - Unreleased
+## 9.0.0 - 2026-11-29
 
 `9.x` supports Laravel 9 on PHP 8.0, 8.1 and 8.2.
 
@@ -46,7 +46,7 @@ All notable changes to this project will be documented in this file.
 - Requires `pharaonic/laravel-uploader` `^9.1.1`.
 - The same API, configuration, migration and behavior as 8.0.0.
 
-## 8.0.0 - Unreleased
+## 8.0.0 - 2026-11-29
 
 `8.x` supports Laravel 8 on PHP 8.0 and 8.1.
 
@@ -56,7 +56,7 @@ All notable changes to this project will be documented in this file.
 - Requires `pharaonic/laravel-uploader` `^8.1.1`.
 - The same API, configuration, migration and behavior as 7.0.0.
 
-## 7.0.0 - Unreleased
+## 7.0.0 - 2026-11-29
 
 `7.x` supports Laravel 7 on PHP 8.0.
 
@@ -67,7 +67,7 @@ All notable changes to this project will be documented in this file.
 - The same API, configuration, migration and behavior as 6.0.0.
 - The test suite runs on Pest.
 
-## 6.0.0 - Unreleased
+## 6.0.0 - 2026-11-29
 
 The first release of the per-Laravel-major lines and a redesign of the package. `6.x` supports Laravel 6 on PHP 8.0. Has Images is absorbed: images are a type of file.
 
