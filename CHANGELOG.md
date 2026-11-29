@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## 13.0.0 - Unreleased
+
+`13.x` supports Laravel 13 on PHP 8.3, 8.4 and 8.5.
+
+### Compatibility
+
+- Laravel 13.0+ on PHP 8.3, 8.4 or 8.5.
+- Requires `pharaonic/laravel-uploader` `^13.3.1`.
+- The same API, configuration, migration, behavior and Laravel Boost resources as 12.0.0.
+
 ## 12.0.0 - Unreleased
 
 `12.x` supports Laravel 12 on PHP 8.2, 8.3, 8.4 and 8.5.
