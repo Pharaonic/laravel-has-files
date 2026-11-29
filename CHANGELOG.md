@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## 11.0.0 - Unreleased
+
+`11.x` supports Laravel 11 on PHP 8.2, 8.3 and 8.4.
+
+### Compatibility
+
+- Laravel 11.0+ on PHP 8.2, 8.3 or 8.4.
+- Requires `pharaonic/laravel-uploader` `^11.2.1`.
+- The same API, configuration, migration, behavior and Laravel Boost resources as 10.0.0.
+
 ## 10.0.0 - Unreleased
 
 `10.x` supports Laravel 10 on PHP 8.1, 8.2 and 8.3.
