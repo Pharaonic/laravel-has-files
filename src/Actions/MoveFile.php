@@ -16,9 +16,7 @@ use Pharaonic\Laravel\Files\Support\Key;
  */
 final class MoveFile
 {
-    public function __construct(private Attachments $attachments)
-    {
-    }
+    public function __construct(private Attachments $attachments) {}
 
     /**
      * @throws ModelNotFoundException when the file was removed since it was read.

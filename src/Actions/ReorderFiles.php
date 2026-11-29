@@ -13,9 +13,7 @@ use Pharaonic\Laravel\Files\Support\Key;
  */
 final class ReorderFiles
 {
-    public function __construct(private Attachments $attachments)
-    {
-    }
+    public function __construct(private Attachments $attachments) {}
 
     /**
      * @param  array<int, int|string>  $ids

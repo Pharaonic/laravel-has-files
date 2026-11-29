@@ -23,7 +23,7 @@ use Pharaonic\Laravel\Uploader\Models\Upload;
  *
  * @implements IteratorAggregate<int, File>
  */
-final class MultipleFiles extends Fileable implements IteratorAggregate, Countable
+final class MultipleFiles extends Fileable implements Countable, IteratorAggregate
 {
     use FiltersFiles;
 

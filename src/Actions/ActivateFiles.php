@@ -15,9 +15,7 @@ use Pharaonic\Laravel\Files\Support\Attachments;
  */
 final class ActivateFiles
 {
-    public function __construct(private Attachments $attachments)
-    {
-    }
+    public function __construct(private Attachments $attachments) {}
 
     /**
      * @param  Collection<int, File>  $files

@@ -38,9 +38,7 @@ use Pharaonic\Laravel\Uploader\Models\Upload;
  */
 final class Attachments
 {
-    public function __construct(private Model $owner)
-    {
-    }
+    public function __construct(private Model $owner) {}
 
     public function owner(): Model
     {
