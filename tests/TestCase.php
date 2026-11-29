@@ -2,6 +2,7 @@
 
 namespace Pharaonic\Laravel\Files\Tests;
 
+use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -88,16 +89,13 @@ abstract class TestCase extends Orchestra
         return getenv('FILES_DB') ?: 'sqlite';
     }
 
+    /**
+     * After-commit callbacks need real commits, so tests are not wrapped in a transaction.
+     */
     public function refreshDatabase()
     {
-        if ($this->usingInMemoryDatabase()) {
-            $this->refreshInMemoryDatabase();
-
-            return;
-        }
-
-        // After-commit callbacks need real commits, so tests are not wrapped in a transaction.
         $this->artisan('migrate:fresh');
+        $this->app[Kernel::class]->setArtisan(null);
     }
 
     protected function createFixtureTables(): void

@@ -85,7 +85,7 @@ class File extends Model
     /**
      * The upload, read on its own connection even when the files table is on another one.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Upload, $this>
      */
     public function upload()
     {
@@ -96,7 +96,7 @@ class File extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphTo
+     * @return \Illuminate\Database\Eloquent\Relations\MorphTo<\Illuminate\Database\Eloquent\Model, $this>
      */
     public function fileable()
     {

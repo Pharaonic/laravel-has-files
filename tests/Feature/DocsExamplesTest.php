@@ -163,9 +163,12 @@ test('the mixed media loop', function () {
 });
 
 test('events scopes and eager loading', function () {
-    Log::spy();
-    Event::listen(FileAttached::class, function (FileAttached $event) {
+    // A spy would replace the deprecations log channel too, so the listener calls are recorded instead.
+    config(['logging.default' => 'null']);
+    $attached = [];
+    Event::listen(FileAttached::class, function (FileAttached $event) use (&$attached) {
         Log::info('File attached', ['fileable' => $event->file->name, 'file' => $event->file->id]);
+        $attached[] = $event->file->id;
     });
 
     DB::transaction(function () {
@@ -174,7 +177,7 @@ test('events scopes and eager loading', function () {
         $product->file('gallery')->addMany([$this->image(), $this->image()]);
     });
 
-    Log::shouldHaveReceived('info')->twice();
+    $this->assertCount(2, $attached);
     $this->assertSame(1, Product::whereHasFile('gallery', true)->count());
     $this->assertSame(1, Product::whereDoesntHaveFile('cover')->count());
 

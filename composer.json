@@ -27,22 +27,22 @@
         "source": "https://github.com/Pharaonic/laravel-has-files"
     },
     "require": {
-        "php": ">=8.1 <8.4",
-        "illuminate/console": "^10.0",
-        "illuminate/contracts": "^10.0",
-        "illuminate/database": "^10.0",
-        "illuminate/http": "^10.0",
-        "illuminate/support": "^10.0",
-        "illuminate/translation": "^10.0",
-        "illuminate/validation": "^10.0",
-        "pharaonic/laravel-uploader": "^10.2.1"
+        "php": ">=8.2 <8.5",
+        "illuminate/console": "^11.0",
+        "illuminate/contracts": "^11.0",
+        "illuminate/database": "^11.0",
+        "illuminate/http": "^11.0",
+        "illuminate/support": "^11.0",
+        "illuminate/translation": "^11.0",
+        "illuminate/validation": "^11.0",
+        "pharaonic/laravel-uploader": "^11.2.1"
     },
     "require-dev": {
         "laravel/pint": "^1.20",
-        "orchestra/testbench": "^8.0",
-        "pestphp/pest": "^1.23",
+        "orchestra/testbench": "^9.0",
+        "pestphp/pest": "^3.8",
         "phpstan/phpstan": "^2.1.1",
-        "phpunit/phpunit": "^9.6.33"
+        "phpunit/phpunit": "^11.5.50"
     },
     "autoload": {
         "psr-4": {
@@ -86,7 +86,7 @@
             "advisories": {
                 "block": false,
                 "ignore": {
-                    "laravel/framework": "No fixed release within Laravel 10; the application chooses the framework release."
+                    "laravel/framework": "No fixed release within Laravel 11; the application chooses the framework release."
                 }
             }
         },

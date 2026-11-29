@@ -51,6 +51,8 @@ final class Attachments
      * A query of the owner's files, of one fileable when a name is given. Global
      * scopes of a custom file model are ignored, so positions, counts and
      * deletes always see every row.
+     *
+     * @return Builder<File>
      */
     public function query(?string $name = null): Builder
     {

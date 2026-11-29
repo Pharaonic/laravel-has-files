@@ -38,7 +38,7 @@ trait HasFiles
      * in three queries. Global scopes of a custom file model are ignored, as
      * in every Has Files query.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\Pharaonic\Laravel\Files\Models\File, $this>
      */
     public function files()
     {
@@ -62,6 +62,9 @@ trait HasFiles
 
     /**
      * Models with at least one file in the fileable.
+     *
+     * @param  Builder<static>  $query
+     * @return Builder<static>
      */
     public function scopeWhereHasFile(Builder $query, string $name, bool $activeOnly = false): Builder
     {
@@ -76,6 +79,9 @@ trait HasFiles
 
     /**
      * Models with no file in the fileable.
+     *
+     * @param  Builder<static>  $query
+     * @return Builder<static>
      */
     public function scopeWhereDoesntHaveFile(Builder $query, string $name): Builder
     {
