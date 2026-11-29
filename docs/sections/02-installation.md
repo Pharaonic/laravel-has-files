@@ -5,8 +5,8 @@ Install the package with Composer. Laravel discovers the service provider, and t
 ### Requirements
 
 - PHP 8.0
-- Laravel 6.20 or newer within 6.x
-- `pharaonic/laravel-uploader` 6.2.1 or newer within 6.x (installed automatically)
+- Laravel 7.30 or newer within 7.x
+- `pharaonic/laravel-uploader` 7.1.1 or newer within 7.x (installed automatically)
 - The GD or Imagick extension, only for thumbnails and image processing
 - FFmpeg and FFprobe, only for video and audio processing, with a queue worker unless processing is synchronous
 
