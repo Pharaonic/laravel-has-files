@@ -19,9 +19,12 @@ use Pharaonic\Laravel\Files\Support\Declarations;
  */
 trait HasFiles
 {
+    /**
+     * observe() makes an instance, which Laravel 13 refuses while the model boots.
+     */
     public static function bootHasFiles(): void
     {
-        static::observe(FilesObserver::class);
+        static::whenBooted(fn () => static::observe(FilesObserver::class));
     }
 
     /**
