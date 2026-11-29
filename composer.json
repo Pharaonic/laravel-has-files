@@ -27,22 +27,22 @@
         "source": "https://github.com/Pharaonic/laravel-has-files"
     },
     "require": {
-        "php": ">=8.2 <8.6",
-        "illuminate/console": "^12.0",
-        "illuminate/contracts": "^12.0",
-        "illuminate/database": "^12.0",
-        "illuminate/http": "^12.0",
-        "illuminate/support": "^12.0",
-        "illuminate/translation": "^12.0",
-        "illuminate/validation": "^12.0",
-        "pharaonic/laravel-uploader": "^12.2.1"
+        "php": ">=8.3 <8.6",
+        "illuminate/console": "^13.0",
+        "illuminate/contracts": "^13.0",
+        "illuminate/database": "^13.0",
+        "illuminate/http": "^13.0",
+        "illuminate/support": "^13.0",
+        "illuminate/translation": "^13.0",
+        "illuminate/validation": "^13.0",
+        "pharaonic/laravel-uploader": "^13.3.1"
     },
     "require-dev": {
         "laravel/pint": "^1.20",
-        "orchestra/testbench": "^10.0",
-        "pestphp/pest": "^3.8 || ^4.0",
+        "orchestra/testbench": "^11.0",
+        "pestphp/pest": "^4.0",
         "phpstan/phpstan": "^2.1.33",
-        "phpunit/phpunit": "^11.5.50 || ^12.5.8"
+        "phpunit/phpunit": "^12.5.8"
     },
     "autoload": {
         "psr-4": {
