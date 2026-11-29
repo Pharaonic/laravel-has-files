@@ -27,4 +27,4 @@ labels:
   copied: Copied!
 ---
 
-Declare a cover image, an ordered gallery, an intro video or a mixed media list on any Eloquent model, then read and manage them as `$product->file('gallery')`. Files are checked by their content, saved with the model in one transaction, and processed by Laravel Uploader only when you ask.
+Declare a cover image, an ordered gallery, an intro video or a mixed media list on any Eloquent model, then read and manage them as `$product->file('gallery')`. Files are checked by their content before the model is written, saved right after it, and processed by Laravel Uploader only when you ask.
