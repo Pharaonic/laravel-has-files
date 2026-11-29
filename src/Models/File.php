@@ -2,111 +2,266 @@
 
 namespace Pharaonic\Laravel\Files\Models;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use InvalidArgumentException;
+use LogicException;
+use Pharaonic\Laravel\Files\Contracts\HasFilesContract;
+use Pharaonic\Laravel\Files\Support\Attachments;
+use Pharaonic\Laravel\Files\Support\Config;
+use Pharaonic\Laravel\Files\Support\MimeTypes;
 use Pharaonic\Laravel\Uploader\Models\Upload;
+use stdClass;
 
 /**
+ * One file attached to an owner model under a fileable name.
+ *
  * @property int $id
- * @property string $field
+ * @property string $fileable_type
+ * @property int|string $fileable_id
  * @property int $upload_id
- * @property string $model_type
- * @property string $model_id
- * @property-read string $url
- * @property-read Upload $upload
- * @property-read Upload $thumbnail
- * @property \Carbon\Carbon $created_at
- * @property \Carbon\Carbon $updated_at
+ * @property string $name
+ * @property int $position
+ * @property bool $is_active
+ * @property bool $owns_upload
+ * @property stdClass|null $meta
+ * @property-read string|null $url
+ * @property-read string|null $thumbnail
+ * @property-read string|null $mime
+ * @property-read int|null $size
+ * @property-read string|null $extension
+ * @property-read string|null $type
+ * @property-read Upload|null $upload
+ * @property-read Model|null $fileable
+ * @property-read \Illuminate\Support\Carbon|null $created_at
+ * @property-read \Illuminate\Support\Carbon|null $updated_at
  */
 class File extends Model
 {
     /**
-     * The Caller Model instance.
+     * Rows are written by the fileable handlers, which fill them explicitly.
      *
-     * @var Model
+     * @var array<int, string>
      */
-    public $caller;
+    protected $guarded = ['*'];
 
     /**
-     * The attributes that are mass assignable.
-     *
-     * @var array
+     * @var array<string, string>
      */
-    protected $fillable = [
-        'field',
-        'upload_id',
-        'model_type',
-        'model_id'
+    protected $casts = [
+        'upload_id' => 'integer',
+        'position' => 'integer',
+        'is_active' => 'boolean',
+        'owns_upload' => 'boolean',
+        'meta' => 'object',
     ];
 
     /**
+     * The upload carries storage details (disk, path) that stay out of JSON.
+     *
+     * @var array<int, string>
+     */
+    protected $hidden = ['upload', 'fileable', 'owns_upload'];
+
+    /**
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'position' => 1,
+        'is_active' => true,
+        'owns_upload' => false,
+    ];
+
+    public function getTable()
+    {
+        return Config::table();
+    }
+
+    public function getConnectionName()
+    {
+        return Config::connection() ?? parent::getConnectionName();
+    }
+
+    /**
+     * The upload, read on its own connection even when the files table is on another one.
+     *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
     public function upload()
     {
-        return $this->belongsTo(Upload::class);
+        $upload = new Upload;
+        $upload->setConnection($upload->getConnection()->getName());
+
+        return $this->newBelongsTo($upload->newQuery(), $this, 'upload_id', $upload->getKeyName(), 'upload');
     }
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\MorphTo
      */
-    public function model()
+    public function fileable()
     {
         return $this->morphTo();
     }
 
-    /**
-     * Get an attribute from the model.
-     *
-     * @param string $key
-     * @return mixed
-     */
-    public function getAttribute($key)
+    public function getUrlAttribute(): ?string
     {
-        $value = parent::getAttribute($key);
+        return $this->upload?->url;
+    }
 
-        if (!$value) {
-            return $this->upload->{$key};
-        }
+    public function getThumbnailAttribute(): ?string
+    {
+        return $this->upload?->thumbnail?->url;
+    }
 
-        return $value;
+    public function getMimeAttribute(): ?string
+    {
+        return $this->upload?->mime;
+    }
+
+    public function getSizeAttribute(): ?int
+    {
+        return $this->upload?->size;
+    }
+
+    public function getExtensionAttribute(): ?string
+    {
+        return $this->upload?->extension;
     }
 
     /**
-     * Handle dynamic method calls into the model.
-     *
-     * @param string $method
-     * @param array $parameters
-     * @return mixed
+     * The file type: image, video, audio, document, archive, or null for any other.
      */
-    public function __call($method, $parameters)
+    public function getTypeAttribute(): ?string
     {
-        if (in_array($method, [
-            'size',
-            'thumbnail',
-            'visibility',
-            'public',
-            'private',
-            'getUrlAttribute',
-            'getTemporaryUrlAttribute',
-            'url',
-            'temporaryUrl'
-        ])) {
-            return $this->upload->{$method}(...$parameters);
-        }
+        $mime = $this->upload?->mime;
 
-        return parent::__call($method, $parameters);
+        return $mime === null ? null : MimeTypes::typeOf($mime);
     }
 
     /**
-     * Set the Caller Model instance.
-     *
-     * @param Model $model
-     * @return void
+     * A temporary URL of the file, on disks that support them.
      */
-    public function setCaller(Model &$caller)
+    public function temporaryUrl(?int $minutes = null): ?string
     {
-        $this->caller = $caller;
+        return $this->upload?->temporaryUrl($minutes);
+    }
+
+    /**
+     * Store the metadata as a JSON object: an empty array becomes `{}`.
+     *
+     * @param  mixed  $value
+     *
+     * @throws InvalidArgumentException when the value is not an object-like array.
+     */
+    public function setMetaAttribute($value): void
+    {
+        if ($value === null) {
+            $this->attributes['meta'] = null;
+
+            return;
+        }
+
+        if ($value instanceof stdClass) {
+            $value = (array) $value;
+        }
+
+        if (! is_array($value) || ($value !== [] && array_keys($value) === range(0, count($value) - 1))) {
+            throw new InvalidArgumentException('File metadata must be an array with string keys, or null.');
+        }
+
+        $this->attributes['meta'] = $value === [] ? '{}' : json_encode($value, JSON_THROW_ON_ERROR);
+    }
+
+    public function isActive(): bool
+    {
+        return $this->is_active;
+    }
+
+    /**
+     * Activate the file. Activation changes no file and no position.
+     */
+    public function enable(): static
+    {
+        $this->attachments()->activate($this->name, new Collection([$this]), true);
 
         return $this;
+    }
+
+    /**
+     * Deactivate the file. It keeps its position and its upload.
+     */
+    public function disable(): static
+    {
+        $this->attachments()->activate($this->name, new Collection([$this]), false);
+
+        return $this;
+    }
+
+    public function toggle(): static
+    {
+        $this->attachments()->activate($this->name, new Collection([$this]), ! $this->is_active);
+
+        return $this;
+    }
+
+    /**
+     * Replace the metadata; null removes it.
+     *
+     * @param  array<string, mixed>|null  $meta
+     */
+    public function setMeta(?array $meta): static
+    {
+        $this->attachments()->setMeta($this, $meta);
+
+        return $this;
+    }
+
+    /**
+     * Detach the file from its owner. The following files move up one position.
+     */
+    public function remove(): void
+    {
+        $this->attachments()->remove($this);
+    }
+
+    /**
+     * Move the file to a position, from 1 to the number of files.
+     */
+    public function moveTo(int $position): static
+    {
+        $this->attachments()->move($this, $position);
+
+        return $this;
+    }
+
+    public function moveUp(): static
+    {
+        return $this->moveTo(max(1, $this->position - 1));
+    }
+
+    public function moveDown(): static
+    {
+        return $this->moveTo(min($this->position + 1, $this->attachments()->count($this->name)));
+    }
+
+    public function moveToFirst(): static
+    {
+        return $this->moveTo(1);
+    }
+
+    public function moveToLast(): static
+    {
+        return $this->moveTo($this->attachments()->count($this->name));
+    }
+
+    private function attachments(): Attachments
+    {
+        $owner = $this->fileable;
+
+        if (! $this->exists || ! $owner instanceof Model || ! $owner instanceof HasFilesContract) {
+            throw new LogicException('The file is not attached to a model using HasFiles.');
+        }
+
+        return new Attachments($owner);
     }
 }
