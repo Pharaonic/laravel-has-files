@@ -13,7 +13,7 @@ items:
     text: "`multiple()` fileables keep positions from 1, with `add()` at a position, moves and `reorder()`."
   - icon: database
     title: Saved With the Model
-    text: "Give files to `create()` or `update()` and they are stored in the model's own transaction."
+    text: "Give files to `create()` or `update()`: they are checked before the model is written and stored right after it."
   - icon: switch
     title: Activation and Metadata
     text: "`disable()` a file without deleting it, and keep alt text or captions with `setMeta()`."
