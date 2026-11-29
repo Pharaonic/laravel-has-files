@@ -20,8 +20,7 @@ abstract class Fileable
     public function __construct(
         protected Model $owner,
         protected AbstractFile $definition,
-    ) {
-    }
+    ) {}
 
     /**
      * The fileable name.

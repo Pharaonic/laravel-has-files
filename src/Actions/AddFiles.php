@@ -17,9 +17,7 @@ use Pharaonic\Laravel\Uploader\Models\Upload;
  */
 final class AddFiles
 {
-    public function __construct(private Attachments $attachments)
-    {
-    }
+    public function __construct(private Attachments $attachments) {}
 
     /**
      * @param  list<UploadedFile|Upload>  $inputs

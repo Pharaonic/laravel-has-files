@@ -20,9 +20,7 @@ use Pharaonic\Laravel\Uploader\Models\Upload;
  */
 final class DetachFiles
 {
-    public function __construct(private Attachments $attachments)
-    {
-    }
+    public function __construct(private Attachments $attachments) {}
 
     /**
      * @param  Collection<int, File>  $files

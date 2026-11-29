@@ -15,9 +15,7 @@ use Pharaonic\Laravel\Files\Support\Key;
  */
 final class RemoveFile
 {
-    public function __construct(private Attachments $attachments)
-    {
-    }
+    public function __construct(private Attachments $attachments) {}
 
     public function handle(File $file): void
     {

@@ -16,9 +16,7 @@ use Pharaonic\Laravel\Files\Support\Key;
  */
 final class OrderFiles
 {
-    public function __construct(private Attachments $attachments)
-    {
-    }
+    public function __construct(private Attachments $attachments) {}
 
     /**
      * @param  array<int, int>  $ids

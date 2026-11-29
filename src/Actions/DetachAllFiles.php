@@ -13,9 +13,7 @@ use Pharaonic\Laravel\Files\Support\Declarations;
  */
 final class DetachAllFiles
 {
-    public function __construct(private Attachments $attachments)
-    {
-    }
+    public function __construct(private Attachments $attachments) {}
 
     public function handle(): void
     {

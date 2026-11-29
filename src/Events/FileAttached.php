@@ -13,6 +13,5 @@ final class FileAttached
     public function __construct(
         public Model $owner,
         public File $file,
-    ) {
-    }
+    ) {}
 }

@@ -12,6 +12,8 @@ One branch per Laravel major, from `6.x` to the newest major. Each line's PHP ra
 
 Releases 1.x–3.x supported Laravel 6+ and 10+. The `N.x` lines replace them; 3.x receives no further releases. 6.0.0 is a redesign with no upgrade path from 3.x or Has Images: no 3.x table, data or API is carried over.
 
+From `10.x` the package ships Laravel Boost resources (`resources/boost/`: the guideline and the `has-files-development` skill), with `BoostResourcesTest`, the README `AI Ready` badge and the docs `ai-ready` section. They describe only public API, are the same on every line from `10.x`, and a change to them is ported like a fix. The lines below `10.x` have none, because Boost needs Laravel 10.
+
 ## Core library
 
 None. Storage, URLs, thumbnails and processing belong to `pharaonic/laravel-uploader`, required at the same line. Has Files passes its `Processing\Image`, `Video` or `Audio` options only when a definition asks for processing, and never touches the filesystem itself.

@@ -2,11 +2,16 @@
 - Laravel Package {color=blue}
 - {release.label} {color=green}
 - {package.license} License {color=purple}
+- AI Ready {color=violet}
 :::
 
 # Has Files
 
 Has Files attaches files to your Eloquent models. A model declares its fileables in one `fileables()` method, such as a single `cover` image, an ordered `gallery`, an `intro` video or a `media` list mixing images and PDFs. Reading `$product->file('gallery')` gives you a handler that lists, adds, orders, enables and removes files. Assigning files in `create()` or `update()` saves them with the model. Storage, URLs, thumbnails and processing come from [Laravel Uploader](https://pharaonic.dev/packages/laravel/uploader), so every file is an Uploader `Upload`.
+
+:::success AI Ready
+Has Files ships Laravel Boost resources: a guideline loaded in every session and a `has-files-development` skill loaded when your agent attaches, reads or manages model files. Run `php artisan boost:install` and Claude Code, Cursor, Codex, Copilot or Gemini CLI declare fileables and handle files correctly. See [AI Ready](#ai-ready).
+:::
 
 :::features
 ### Typed Fileables {icon="grid"}
@@ -32,6 +37,9 @@ Attach one upload to several models; it is never deleted while a file still uses
 
 ### Safe Concurrency {icon="lock"}
 Writes lock the owner row, so two requests never break the order or the file limit.
+
+### AI Ready {icon="bot"}
+Laravel Boost guideline and skill included, so php artisan boost:install teaches your coding agent the package.
 :::
 
 :::info Quick Tip

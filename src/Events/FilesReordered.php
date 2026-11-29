@@ -14,6 +14,5 @@ final class FilesReordered
     public function __construct(
         public Model $owner,
         public string $name,
-    ) {
-    }
+    ) {}
 }

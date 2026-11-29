@@ -19,13 +19,13 @@ breadcrumbs:
 card:
   topic: media
   icon: paper-clip
-  tags: files attachments images gallery media video audio documents eloquent uploads ordering thumbnails
+  tags: files attachments images gallery media video audio documents eloquent uploads ordering thumbnails ai-ready laravel-boost
   description: Attach images, videos, audio, documents and other files to Eloquent models, with typed declarations, ordering, activation, metadata and processing through Laravel Uploader.
 
 seo:
   title: "{package.fullName} - Eloquent File Attachments, Galleries and Media"
   description: "{package.name} is a Laravel package that attaches images, videos, audio and documents to Eloquent models, with ordered galleries, activation, metadata and on-request processing. {package.downloadsShort}+ downloads, {package.license} licensed."
-  keywords: laravel files, laravel attachments, eloquent attachments, laravel gallery, laravel images, laravel media, model files, laravel video upload, polymorphic files, laravel has images
+  keywords: laravel files, laravel attachments, eloquent attachments, laravel gallery, laravel images, laravel media, model files, laravel video upload, polymorphic files, laravel has images, laravel boost, ai ready
   author: Pharaonic
   images:
     - "{package.cover}"

@@ -15,9 +15,7 @@ use Pharaonic\Laravel\Files\Support\Inputs;
  */
 final class SaveFiles
 {
-    public function __construct(private Attachments $attachments)
-    {
-    }
+    public function __construct(private Attachments $attachments) {}
 
     /**
      * @param  array<string, mixed>  $changes
