@@ -43,7 +43,7 @@ trait HasFiles
     public function files()
     {
         $relation = $this->morphMany(Config::model(), 'fileable');
-        $relation->withoutGlobalScopes()->with('upload.thumbnail');
+        $relation->getQuery()->withoutGlobalScopes()->with('upload.thumbnail');
 
         return $relation;
     }
