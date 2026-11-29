@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Pharaonic\Laravel\Files\Definitions\File as Definition;
@@ -275,8 +276,10 @@ test('temporary urls follow the uploader', function () {
     $product = Product::create(['name' => 'Laptop']);
     $this->assertNull($product->file('cover')->temporaryUrl());
 
-    $product->file('cover')->set($this->image());
+    $file = $product->file('cover')->set($this->image());
 
-    $this->expectException(\RuntimeException::class);
-    $product->file('cover')->temporaryUrl();
+    // From Laravel 9, Storage::fake() builds temporary URLs for the fake disk.
+    Carbon::setTestNow(Carbon::now());
+    $this->assertSame($file->upload?->temporaryUrl(5), $product->file('cover')->temporaryUrl(5));
+    Carbon::setTestNow();
 });

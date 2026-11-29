@@ -79,7 +79,7 @@ final class Attachments
 
         if ($loaded instanceof Collection && $loaded->every(fn ($file) => $file instanceof File)) {
             $key = Key::string($this->owner->getKey());
-            $rows = self::files($loaded->filter(fn (File $file) => $file->name === $name && Key::string($file->fileable_id) === $key)->sortBy('position'));
+            $rows = self::files(self::files($loaded)->filter(fn (File $file) => $file->name === $name && Key::string($file->fileable_id) === $key)->sortBy('position'));
             $rows->loadMissing('upload.thumbnail');
         } else {
             $rows = $this->fresh($name);
