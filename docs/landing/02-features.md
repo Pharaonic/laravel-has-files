@@ -1,0 +1,26 @@
+---
+view: components.packages.features
+variant: compact
+badge: Key Features
+title: Everything a model needs for its files
+subtitle: One fileables() method declares them; handlers do the rest.
+items:
+  - icon: grid
+    title: Typed Fileables
+    text: "`images()`, `videos()`, `audios()`, `documents()`, `archives()` and `mixed()`, each with only its own settings."
+  - icon: lines
+    title: Ordered Lists
+    text: "`multiple()` fileables keep positions from 1, with `add()` at a position, moves and `reorder()`."
+  - icon: database
+    title: Saved With the Model
+    text: "Give files to `create()` or `update()` and they are stored in the model's own transaction."
+  - icon: switch
+    title: Activation and Metadata
+    text: "`disable()` a file without deleting it, and keep alt text or captions with `setMeta()`."
+  - icon: pencil
+    title: Processing on Request
+    text: "Thumbnails, resizing, WebP conversion and FFmpeg video processing, only when a definition asks."
+  - icon: lock
+    title: Safe by Design
+    text: Types checked from content, owner-row locks for concurrent writes, and shared uploads never deleted while in use.
+---

@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## 6.0.0 - Unreleased
+
+The first release of the per-Laravel-major lines and a redesign of the package. `6.x` supports Laravel 6 on PHP 8.0. Has Images is absorbed: images are a type of file.
+
+### Added
+
+- Fileables declared with `fileables()` and `Definitions\File::make()`: single by default, `multiple()` for an ordered list. Typed definitions from `images()`, `videos()`, `audios()`, `documents()`, `archives()` and `mixed()`, each with only its own settings.
+- Shared settings: `maxSize()`, `maxFiles()`, `accepts()`, `rules()`, `validateUsing()`, `authorizeReuse()`, `disk()`, `path()`, `visibility()`, `allowDuplicates()`, `fallback()`, `keepUploads()`, `keepReplacedUploads()`, `appendOnUpdate()` and `replaceOnUpdate()`. File types are checked from the file content.
+- Processing through Laravel Uploader 6.2, only when asked: `resize()`, `compress()`, `convert()`, `thumbnail()`, `withoutThumbnail()` and `preserveOriginal()` on images; FFmpeg processing on videos and audio.
+- The `SingleFile` and `MultipleFiles` handlers returned by `$model->file('name')`, with activation, metadata, one-based positions, moves, `reorder()`, read-only views and type filters.
+- Files assigned through `create()`, `update()`, `fill()` or attributes are checked before the model is written and saved with it, through a model observer: no model method is overridden. A hard delete detaches the files; a soft delete keeps them unless `detach_on_soft_delete` is on.
+- The `is_active`, `position`, `meta` and `owns_upload` columns. Uploads the package created are deleted after the last file using them is removed; reused uploads are never deleted, and an upload in use cannot be deleted (`Exceptions\UploadInUseException`).
+- The `FileAttached`, `FileDetached`, `FileActivated`, `FileDeactivated` and `FilesReordered` events, dispatched after commit.
+- The `whereHasFile()` and `whereDoesntHaveFile()` scopes.
+- The `model`, `table`, `connection`, `key_type`, `detach_on_soft_delete` and `keep_replaced_uploads` config options under `pharaonic.files`, published with the `files-config` tag.
+- English and Arabic validation messages, feature and unit test suites, PHPStan, Laravel Pint, GitHub community files, Dependabot and a CI matrix.
+
+### Changed
+
+- Breaking: the 3.x API (`Traits\HasFiles`, `Traits\FilesHandler`, the `$filesOptions` property, the observers and the `field`, `model_type` and `model_id` columns) is replaced. Fileables are no longer added to `$fillable` automatically, and are read with `$model->file('name')`.
+- Breaking: removing or replacing a file no longer deletes an upload the package did not create.
+- The package requires Laravel Uploader `^6.2.1` and only the `illuminate/*` components it uses, instead of `laravel/framework` and Laravel Assistant.
