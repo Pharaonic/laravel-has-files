@@ -11,6 +11,8 @@
   - [Multiple Files](#multiple-files)
   - [Validation & Uploads](#validation-and-uploads)
   - [Events & Queries](#events-and-queries)
+- Advanced
+  - [AI Ready](#ai-ready)
 - API Reference
   - [Concern, Handlers & Model](#api-reference)
 - Examples
