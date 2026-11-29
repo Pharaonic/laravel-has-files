@@ -182,7 +182,7 @@ class File extends Model
      */
     public function enable(): static
     {
-        $this->attachments()->activate($this->name, new Collection([$this]), true);
+        $this->attachments()->activate($this->name, $this->asCollection(), true);
 
         return $this;
     }
@@ -192,16 +192,27 @@ class File extends Model
      */
     public function disable(): static
     {
-        $this->attachments()->activate($this->name, new Collection([$this]), false);
+        $this->attachments()->activate($this->name, $this->asCollection(), false);
 
         return $this;
     }
 
     public function toggle(): static
     {
-        $this->attachments()->activate($this->name, new Collection([$this]), ! $this->is_active);
+        $this->attachments()->activate($this->name, $this->asCollection(), ! $this->is_active);
 
         return $this;
+    }
+
+    /**
+     * @return Collection<int, File>
+     */
+    private function asCollection(): Collection
+    {
+        /** @var Collection<int, File> $files */
+        $files = new Collection([$this]);
+
+        return $files;
     }
 
     /**
