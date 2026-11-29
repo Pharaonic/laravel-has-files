@@ -165,9 +165,11 @@ test('a failure after storing deletes the stored files', function () {
     $product = Product::create(['name' => 'Laptop', 'cover' => $this->image()]);
     $existing = (string) $product->file('cover')->get()?->upload?->path;
 
+    $image = $this->image('new.jpg');
+
     try {
-        DB::transaction(function () use ($product) {
-            $product->file('cover')->set($this->image('new.jpg'));
+        DB::transaction(function () use ($product, $image) {
+            $product->file('cover')->set($image);
 
             throw new RuntimeException('Later failure');
         });
@@ -188,8 +190,10 @@ test('a failure in the middle of a batch deletes the files already stored', func
         }
     });
 
+    $images = [$this->image('good.jpg'), $this->image('bad.jpg')];
+
     try {
-        $product->file('gallery')->addMany([$this->image('good.jpg'), $this->image('bad.jpg')]);
+        $product->file('gallery')->addMany($images);
         $this->fail('The failing upload was accepted.');
     } catch (RuntimeException $e) {
         $this->assertSame('Storage failure', $e->getMessage());
