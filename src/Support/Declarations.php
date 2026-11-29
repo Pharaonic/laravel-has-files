@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use InvalidArgumentException;
 use Pharaonic\Laravel\Files\Contracts\HasFilesContract;
 use Pharaonic\Laravel\Files\Definitions\AbstractFile;
+use stdClass;
 
 /**
  * Resolves the fileables of owner models.
@@ -72,7 +73,6 @@ final class Declarations
      */
     private static function assertNoConflict(Model $owner, string $name): void
     {
-        $original = $owner->getOriginal();
         $reserved = array_filter([
             $owner->getKeyName(),
             $owner->usesTimestamps() ? $owner->getCreatedAtColumn() : null,
@@ -85,9 +85,19 @@ final class Declarations
             || $owner->hasGetMutator($name)
             || $owner->hasSetMutator($name)
             || $owner->hasCast($name)
-            || (is_array($original) && array_key_exists($name, $original))
+            || self::isColumn($owner, $name)
         ) {
             throw new InvalidArgumentException('The ['.$name.'] fileable conflicts with an attribute, cast, accessor, relation or method of ['.get_class($owner).'].');
         }
+    }
+
+    /**
+     * Whether the model was read with a column of that name.
+     */
+    private static function isColumn(Model $owner, string $name): bool
+    {
+        $missing = new stdClass;
+
+        return $owner->getRawOriginal($name, $missing) !== $missing;
     }
 }
