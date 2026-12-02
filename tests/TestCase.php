@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\Files\Tests;
 
 use Illuminate\Database\Schema\Blueprint;
@@ -41,6 +43,19 @@ abstract class TestCase extends Orchestra
 
     protected function getPackageProviders($app)
     {
+        return self::providers();
+    }
+
+    protected function getEnvironmentSetUp($app)
+    {
+        self::configure($app);
+    }
+
+    /**
+     * @return list<class-string>
+     */
+    public static function providers(): array
+    {
         return [
             ImageServiceProvider::class,
             ReadableServiceProvider::class,
@@ -49,7 +64,12 @@ abstract class TestCase extends Orchestra
         ];
     }
 
-    protected function getEnvironmentSetUp($app)
+    /**
+     * The configuration shared by the tests and the processes they start.
+     *
+     * @param  \Illuminate\Foundation\Application  $app
+     */
+    public static function configure($app): void
     {
         $app['config']->set('database.default', 'testing');
         $app['config']->set('database.connections.testing', self::connection());
