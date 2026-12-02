@@ -2,7 +2,7 @@
 view: components.packages.quick-look
 title: A quick look
 subtitle: Declare the fileables once, then save and manage files through the model.
-file: app/Models/Product.php
+file: app/Product.php
 language: php
 code: |
   public function fileables(): array

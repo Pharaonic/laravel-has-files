@@ -4,7 +4,7 @@
 
 Use the `HasFiles` concern, implement `HasFilesContract`, and return your fileables from `fileables()`. A fileable holds one file unless you call `multiple()`:
 
-```php title="app/Models/Product.php"
+```php title="app/Product.php"
 use Illuminate\Database\Eloquent\Model;
 use Pharaonic\Laravel\Files\Concerns\HasFiles;
 use Pharaonic\Laravel\Files\Contracts\HasFilesContract;

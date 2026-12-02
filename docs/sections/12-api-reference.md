@@ -11,6 +11,7 @@
 | `files()` | Every attached file of the model | `MorphMany` |
 | `whereHasFile(string $name, bool $activeOnly = false)` | Scope: models with a file in the fileable | `Builder` |
 | `whereDoesntHaveFile(string $name)` | Scope: models without one | `Builder` |
+| `static withoutFileEvents(callable $callback)` | Run the callback without Has Files events (see [Events and Queries](#events-and-queries)) | the callback's result |
 
 Assigning `$model->{name}` keeps the value in the attributes until `save()`, where it is taken out before the row is written. The concern overrides no model method: it registers an observer on `saving`, `saved`, `deleted` and `replicating`, so it works next to any other trait.
 
@@ -26,7 +27,7 @@ Assigning `$model->{name}` keeps the value in the attributes until `save()`, whe
 | `get()` | The file | `?Models\File` |
 | `exists()` | Whether there is a file | `bool` |
 | `isActive()` | Whether there is an active file | `bool` |
-| `enable()`, `disable()`, `toggle()` | Change the activation; nothing happens when empty | `SingleFile` |
+| `enable()`, `disable()`, `toggle()` | Change the activation; nothing happens when empty. `toggle()` returns the handler for chaining: read the new state with `isActive()` | `SingleFile` |
 | `setMeta(?array $meta)` | Replace the metadata; throws when empty | `SingleFile` |
 | `remove()` | Detach the file | `SingleFile` |
 | `temporaryUrl(?int $minutes = null)` | A temporary URL | `?string` |
@@ -78,7 +79,7 @@ Properties: `id`, `url`, `thumbnail`, `meta`, `size`, `mime`, `extension`, `type
 | Method | Description | Returns |
 | --- | --- | --- |
 | `isActive()` | The activation | `bool` |
-| `enable()`, `disable()`, `toggle()` | Change the activation | `static` |
+| `enable()`, `disable()`, `toggle()` | Change the activation. `toggle()` returns the file for chaining: read the new state with `isActive()` | `static` |
 | `setMeta(?array $meta)` | Replace the metadata: `[]` stores `{}`, `null` removes it, a list is refused | `static` |
 | `remove()` | Detach the file; the following ones move up | `void` |
 | `moveTo(int $position)`, `moveUp()`, `moveDown()`, `moveToFirst()`, `moveToLast()` | Move a file of a multiple fileable | `static` |
@@ -93,3 +94,7 @@ Properties: `id`, `url`, `thumbnail`, `meta`, `size`, `mime`, `extension`, `type
 | `LogicException` | A write on an unsaved model or a view, ordering a single fileable, or a connection other than the owner's |
 | `Illuminate\Database\Eloquent\ModelNotFoundException` | `findOrFail()` finds nothing, `setMeta()` on an empty single fileable, or moving a file removed since it was read |
 | `Exceptions\UploadInUseException` | Deleting an upload a file still uses |
+
+Validation messages are translated (English and Arabic, `files::validation`). The other exception messages are meant for developers and stay in English.
+
+Uploads Has Files deletes after a commit, when a file is removed or replaced, are deleted quietly: a failure there is reported to your exception handler (`report()`) instead of being thrown at the code that removed the file, since that change is already committed.
