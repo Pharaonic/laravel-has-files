@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'upload_failed' => 'The :attribute failed to upload.',
     'missing_upload' => 'The :attribute refers to an upload that does not exist.',

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\Files\Actions;
 
 use Pharaonic\Laravel\Files\Events\FilesReordered;
