@@ -1,33 +1,36 @@
 <?php
 
+declare(strict_types=1);
+
 return [
 
     /*
     |--------------------------------------------------------------------------
-    | Attachment model
+    | Connection
     |--------------------------------------------------------------------------
     |
-    | The Eloquent model of the attachment rows. A custom model must extend
+    | The connection of the files table. `null` uses the application's default
+    | connection. It must be the one the owner models use: every write locks
+    | the owner row and runs in one transaction with it.
+    |
+    */
+
+    'connection' => null,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Attachment model and table
+    |--------------------------------------------------------------------------
+    |
+    | The Eloquent model of the attachment rows and its table, one row per
+    | attached file. A custom model must extend
     | \Pharaonic\Laravel\Files\Models\File.
     |
     */
 
     'model' => \Pharaonic\Laravel\Files\Models\File::class,
 
-    /*
-    |--------------------------------------------------------------------------
-    | Table and connection
-    |--------------------------------------------------------------------------
-    |
-    | The table holds one row per attached file. `null` uses the application's
-    | default connection. The connection must be the one the owner models use:
-    | every write locks the owner row and runs in one transaction with it.
-    |
-    */
-
     'table' => 'files',
-
-    'connection' => null,
 
     /*
     |--------------------------------------------------------------------------
@@ -35,8 +38,8 @@ return [
     |--------------------------------------------------------------------------
     |
     | The column type of `fileable_id`, matching the owners' primary keys:
-    | integer, uuid, ulid or string. Read when the migration runs; changing it
-    | afterwards needs a migration of your own.
+    | integer, uuid, ulid or string (a 255-character string column). Read when
+    | the migration runs; changing it afterwards needs a migration of your own.
     |
     */
 
@@ -44,16 +47,32 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Soft deletes
+    | Events
     |--------------------------------------------------------------------------
     |
-    | A hard delete always detaches the owner's files. A soft delete keeps them,
-    | so restore() brings the model back with its files; turn this on to detach
-    | them on a soft delete too.
+    | Dispatch the FileAttached, FileDetached, FileActivated, FileDeactivated
+    | and FilesReordered events after each change commits. Turn this off to
+    | dispatch none; Model::withoutFileEvents() suppresses them for one call.
     |
     */
 
-    'detach_on_soft_delete' => false,
+    'events' => true,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Clean-up on deletion
+    |--------------------------------------------------------------------------
+    |
+    | A soft delete keeps the owner's files by default, so restore() brings the
+    | model back with them. A permanent delete (forceDelete(), or delete() on a
+    | model without SoftDeletes) detaches them. `cleanup_on_soft_delete`
+    | replaces the deprecated `detach_on_soft_delete`, which is still read.
+    |
+    */
+
+    'cleanup_on_soft_delete' => false,
+
+    'cleanup_on_force_delete' => true,
 
     /*
     |--------------------------------------------------------------------------

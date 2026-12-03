@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'upload_failed' => 'فشل رفع :attribute.',
     'missing_upload' => 'يشير :attribute إلى ملف مرفوع غير موجود.',
