@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use Pharaonic\Laravel\Files\Models\File;
@@ -67,4 +69,22 @@ test('string owners', function () {
     useKeyType('string');
 
     assertOwners($this, Page::create(['id' => 'about-us']), Page::create(['id' => 'contact']));
+});
+
+test('string keys up to 255 characters are stored unchanged', function () {
+    useKeyType('string');
+    $long = str_repeat('k', 255);
+
+    assertOwners($this, Page::create(['id' => $long]), Page::create(['id' => 'Ünïcode-Key']));
+    $this->assertSame(['Ünïcode-Key'], File::query()->pluck('fileable_id')->unique()->values()->all(), 'Has Files does not normalize keys.');
+});
+
+test('string keys differing in case are separate owners on case-sensitive engines', function () {
+    if (in_array($this->engine(), ['mysql', 'mariadb'], true)) {
+        $this->markTestSkipped('MySQL and MariaDB compare with a case-insensitive collation, so such owners cannot coexist.');
+    }
+
+    useKeyType('string');
+
+    assertOwners($this, Page::create(['id' => 'About']), Page::create(['id' => 'about']));
 });

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\Files\Concerns;
 
 use Illuminate\Database\Eloquent\Builder;
@@ -9,6 +11,7 @@ use Pharaonic\Laravel\Files\Fileables\SingleFile;
 use Pharaonic\Laravel\Files\Observers\FilesObserver;
 use Pharaonic\Laravel\Files\Support\Config;
 use Pharaonic\Laravel\Files\Support\Declarations;
+use Pharaonic\Laravel\Files\Support\EventSwitch;
 
 /**
  * Gives a model the fileables it declares in fileables(). file('name') returns
@@ -25,6 +28,22 @@ trait HasFiles
     public static function bootHasFiles(): void
     {
         static::whenBooted(fn () => static::observe(FilesObserver::class));
+    }
+
+    /**
+     * Run the callback without dispatching Has Files events, for every model.
+     * Changes made inside stay silent even when their transaction commits
+     * later. Scopes nest, and events come back even when the callback throws.
+     * Eloquent's own model events are not affected.
+     *
+     * @template T
+     *
+     * @param  callable(): T  $callback
+     * @return T
+     */
+    public static function withoutFileEvents(callable $callback): mixed
+    {
+        return EventSwitch::suppress($callback);
     }
 
     /**

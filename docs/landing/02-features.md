@@ -25,5 +25,5 @@ items:
     text: Types checked from content, owner-row locks for concurrent writes, and shared uploads never deleted while in use.
   - icon: bot
     title: AI Ready
-    text: "Ships a Laravel Boost guideline and a `has-files-development` skill, so `php artisan boost:install` teaches Claude Code, Cursor, Codex or Copilot the whole API."
+    text: "Ships a Laravel Boost guideline and a `has-files-development` skill, so `php artisan boost:install` teaches Claude Code, Cursor, Codex or Copilot the package. Needs Boost 2.2.3 or later."
 ---
