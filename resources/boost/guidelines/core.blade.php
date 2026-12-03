@@ -1,6 +1,6 @@
 ## Has Files (pharaonic/laravel-has-files)
 
-Attaches files to Eloquent models through declared fileables: one file or an ordered list, typed as images, videos, audio, documents, archives or a mixed list. Every file is a `pharaonic/laravel-uploader` `Upload`, which owns storage, URLs, thumbnails and processing. Use the `has-files-development` skill for the full API.
+Attaches files to Eloquent models through declared fileables: one file or an ordered list, typed as images, videos, audio, documents, archives or a mixed list. Every file is a `pharaonic/laravel-uploader` `Upload`, which owns storage, URLs, thumbnails and processing. Use the `has-files-development` skill for the full API (installed by Boost 2; Boost 1 installs this guideline only).
 
 ### Conventions
 
