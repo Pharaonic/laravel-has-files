@@ -28,7 +28,8 @@
     },
     "require": {
         "php": ">=8.0 <8.1",
-        "illuminate/console": "^7.30",
+        "composer-runtime-api": "^2.0",
+        "illuminate/container": "^7.30",
         "illuminate/contracts": "^7.30",
         "illuminate/database": "^7.30",
         "illuminate/http": "^7.30",

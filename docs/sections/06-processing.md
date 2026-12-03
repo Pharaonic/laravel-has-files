@@ -19,7 +19,7 @@ File::make('gallery')->images()->multiple()->thumbnail(width: 400);
 | `convert(string $format)` | Store as `jpg`, `png`, `gif`, `webp` or `avif` |
 | `preserveOriginal(bool $preserve = true)` | Keep the original upload, reachable through `$file->upload->original` |
 
-```php title="app/Models/Product.php"
+```php title="app/Product.php"
 File::make('gallery')->images()->multiple()->maxFiles(20)
     ->resize(maxWidth: 1920)->convert('webp')->compress(80)->thumbnail(width: 400),
 ```
@@ -42,7 +42,7 @@ Image processing runs while the file uploads, through Intervention Image. EXIF o
 | `preserveOriginal(bool $preserve = true)` | Keep the original upload |
 | `synchronous(?bool $synchronous = true)` | Process during the upload instead of on the queue |
 
-```php title="app/Models/Product.php"
+```php title="app/Product.php"
 File::make('intro')->videos()->thumbnail(at: 3, width: 400)->compress(crf: 23)->codec('h264')->convert('mp4'),
 ```
 

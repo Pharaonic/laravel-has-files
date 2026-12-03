@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\Files\Support;
 
 use Closure;
@@ -227,10 +229,15 @@ final class Attachments
     }
 
     /**
-     * Dispatch an event once the transaction commits.
+     * Dispatch an event once the transaction commits, unless events are off
+     * or suppressed when the change is made.
      */
     public function dispatch(object $event): void
     {
+        if (! EventSwitch::enabled()) {
+            return;
+        }
+
         Resolve::transactions()->afterCommit($this->connection(), fn () => Event::dispatch($event));
     }
 

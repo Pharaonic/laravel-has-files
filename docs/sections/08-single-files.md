@@ -16,6 +16,12 @@ $product->file('cover')->setMeta(['alt' => 'Front view']);
 $product->file('cover')->remove();
 ```
 
+`enable()`, `disable()` and `toggle()` return the handler, so calls chain. `toggle()` does not return the new state; read it afterwards:
+
+```php
+$active = $product->file('cover')->toggle()->isActive();
+```
+
 ### Read-only properties
 
 The handler reads its file's properties. They are `null` when there is no file, except `url`, which falls back to the fileable's `fallback()`:
@@ -56,7 +62,7 @@ echo $cover?->thumbnail;
 
 `fallback()` gives a single fileable a URL to show when it is empty. It is a presentation value only: `exists()` stays `false`.
 
-```php title="app/Models/User.php"
+```php title="app/User.php"
 File::make('avatar')->images()->fallback(fn (User $user) => 'https://ui-avatars.com/api/?name='.urlencode($user->name)),
 ```
 

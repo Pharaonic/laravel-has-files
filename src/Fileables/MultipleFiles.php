@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\Files\Fileables;
 
 use ArrayIterator;
@@ -8,7 +10,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\UploadedFile;
 use IteratorAggregate;
-use Pharaonic\Laravel\Files\Fileables\Concerns\FiltersFiles;
+use Pharaonic\Laravel\Files\Concerns\Filterable;
 use Pharaonic\Laravel\Files\Models\File;
 use Pharaonic\Laravel\Files\Support\Config;
 use Pharaonic\Laravel\Files\Support\Inputs;
@@ -25,7 +27,7 @@ use Pharaonic\Laravel\Uploader\Models\Upload;
  */
 final class MultipleFiles extends Fileable implements IteratorAggregate, Countable
 {
-    use FiltersFiles;
+    use Filterable;
 
     /**
      * Add a file at the end, or at a position moving the following files down.
