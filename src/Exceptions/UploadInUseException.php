@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\Files\Exceptions;
 
 use Pharaonic\Laravel\Files\Support\Key;
