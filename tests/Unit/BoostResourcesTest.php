@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 const BOOST_ROOT = __DIR__.'/../../resources/boost';
 
 test('the guideline exists and names the skill', function () {
