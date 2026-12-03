@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## 6.1.0 - Unreleased
+## 6.1.0 - 2026-12-03
 
 ### Added
 
