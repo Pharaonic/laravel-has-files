@@ -1,14 +1,16 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\Files\Definitions;
 
 use InvalidArgumentException;
 use LogicException;
-use Pharaonic\Laravel\Files\Definitions\Concerns\ChecksFiles;
-use Pharaonic\Laravel\Files\Definitions\Concerns\ConfiguresCardinality;
-use Pharaonic\Laravel\Files\Definitions\Concerns\ConfiguresLifecycle;
-use Pharaonic\Laravel\Files\Definitions\Concerns\ConfiguresStorage;
-use Pharaonic\Laravel\Files\Definitions\Concerns\ConfiguresValidation;
+use Pharaonic\Laravel\Files\Concerns\CanCheckFiles;
+use Pharaonic\Laravel\Files\Concerns\HasCardinalitySettings;
+use Pharaonic\Laravel\Files\Concerns\HasLifecycleSettings;
+use Pharaonic\Laravel\Files\Concerns\HasStorageSettings;
+use Pharaonic\Laravel\Files\Concerns\HasValidationSettings;
 use Pharaonic\Laravel\Files\Support\MimeTypes;
 
 /**
@@ -17,11 +19,11 @@ use Pharaonic\Laravel\Files\Support\MimeTypes;
  */
 abstract class AbstractFile
 {
-    use ChecksFiles;
-    use ConfiguresCardinality;
-    use ConfiguresLifecycle;
-    use ConfiguresStorage;
-    use ConfiguresValidation;
+    use CanCheckFiles;
+    use HasCardinalitySettings;
+    use HasLifecycleSettings;
+    use HasStorageSettings;
+    use HasValidationSettings;
 
     protected string $name;
 
