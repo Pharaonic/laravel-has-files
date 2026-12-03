@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Pharaonic\Laravel\Files\Exceptions\UploadInUseException;
 use Pharaonic\Laravel\Files\Tests\Fixtures\Models\ActiveFile;
