@@ -1,9 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\Files\Actions;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\Validation\ValidationException;
 use Pharaonic\Laravel\Files\Definitions\AbstractFile;
 use Pharaonic\Laravel\Files\Events\FileAttached;
@@ -89,7 +92,9 @@ final class AttachFiles
         foreach ($inputs as $index => $input) {
             if ($input instanceof Upload) {
                 if (! $input->newQuery()->whereKey($input->getKey())->lockForUpdate()->exists()) {
-                    throw ValidationException::withMessages([$definition->name() => 'The '.$definition->name().' refers to an upload that does not exist.']);
+                    $message = Lang::get('files::validation.missing_upload', ['attribute' => $definition->name()]);
+
+                    throw ValidationException::withMessages([$definition->name() => is_string($message) ? $message : 'missing_upload']);
                 }
 
                 $uploads[] = [$input, in_array(Key::int($input->getKey()), $ownedUploads, true)];

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\Files\Tests\Feature;
 
 use Illuminate\Support\Facades\Artisan;
@@ -13,11 +15,13 @@ class ServiceProviderTest extends TestCase
     public function test_the_config_is_merged(): void
     {
         $this->assertSame([
+            'connection' => null,
             'model' => \Pharaonic\Laravel\Files\Models\File::class,
             'table' => 'files',
-            'connection' => null,
             'key_type' => 'integer',
-            'detach_on_soft_delete' => false,
+            'events' => true,
+            'cleanup_on_soft_delete' => false,
+            'cleanup_on_force_delete' => true,
             'keep_replaced_uploads' => false,
         ], config('pharaonic.files'));
     }

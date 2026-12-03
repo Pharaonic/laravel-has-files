@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\Files\Tests\Feature;
 
 use Illuminate\Support\Carbon;
@@ -307,7 +309,7 @@ class LifecycleTest extends TestCase
 
     public function test_soft_delete_detaches_the_files_when_configured(): void
     {
-        config()->set('pharaonic.files.detach_on_soft_delete', true);
+        config()->set('pharaonic.files.cleanup_on_soft_delete', true);
         $post = Post::create(['title' => 'Hello', 'image' => $this->image()]);
 
         $post->delete();
@@ -318,6 +320,41 @@ class LifecycleTest extends TestCase
 
         $post->restore();
         $this->assertFalse($post->file('image')->exists(), 'Restoring does not bring detached files back.');
+    }
+
+    public function test_the_deprecated_soft_delete_key_still_detaches_the_files(): void
+    {
+        config()->set('pharaonic.files.detach_on_soft_delete', true);
+        $post = Post::create(['title' => 'Hello', 'image' => $this->image()]);
+
+        $post->delete();
+
+        $this->assertTrue($post->trashed());
+        $this->assertSame(0, File::query()->count());
+    }
+
+    public function test_force_delete_keeps_the_files_when_cleanup_is_off(): void
+    {
+        config()->set('pharaonic.files.cleanup_on_force_delete', false);
+        $post = Post::create(['title' => 'Hello', 'image' => $this->image()]);
+        $product = Product::create(['name' => 'Laptop', 'cover' => $this->image()]);
+
+        $post->forceDelete();
+        $product->delete();
+
+        $this->assertSame(2, File::query()->count(), 'Neither a force delete nor a plain delete detaches the files.');
+        $this->assertSame(2, Upload::query()->count());
+    }
+
+    public function test_soft_delete_cleanup_does_not_depend_on_force_delete_cleanup(): void
+    {
+        config()->set('pharaonic.files.cleanup_on_soft_delete', true);
+        config()->set('pharaonic.files.cleanup_on_force_delete', false);
+        $post = Post::create(['title' => 'Hello', 'image' => $this->image()]);
+
+        $post->delete();
+
+        $this->assertSame(0, File::query()->count());
     }
 
     public function test_replaced_uploads_are_deleted_by_default(): void

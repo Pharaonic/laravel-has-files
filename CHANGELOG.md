@@ -1,6 +1,29 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+All notable changes to this project are documented here.
+
+## 6.1.0 - Unreleased
+
+### Added
+
+- The `events` option (default `true`) and `Model::withoutFileEvents(callable)`, which silences Has Files events for every model while the callback runs. A change made inside stays silent when its transaction commits later; scopes nest and end even when the callback throws.
+- The `cleanup_on_soft_delete` (default `false`) and `cleanup_on_force_delete` (default `true`) options. With `cleanup_on_force_delete` off, a permanent delete keeps the model's file rows.
+- An upgrade guide, including the migrations that copy a 3.x `files` table.
+
+### Changed
+
+- The traits behind the definitions and handlers moved to `Concerns`: `CanCheckFiles`, `HasCardinalitySettings`, `HasLifecycleSettings`, `HasStorageSettings`, `HasValidationSettings` and `Filterable`.
+- The config file lists `connection` first. No key changed.
+- The "refers to an upload that does not exist" error of an upload deleted while it was being attached uses the translated `files::validation.missing_upload` message.
+- Every PHP file declares strict types, and the service provider's `register()` and `boot()` declare `void`.
+- The package requires `illuminate/container` and `composer-runtime-api`, which it uses directly, and no longer `illuminate/console`, which it never used.
+- The 6.0.0 entry below lists the 3.x removals under Removed and the requirements under Compatibility.
+- CI runs in stages behind a final `quality` gate, including the MySQL, MariaDB and PostgreSQL jobs and a Composer archive check, with third-party actions pinned to commits.
+
+### Deprecated
+
+- `detach_on_soft_delete`: use `cleanup_on_soft_delete`. The old key is still read.
+- The 6.0 trait names `Definitions\Concerns\ChecksFiles`, `ConfiguresCardinality`, `ConfiguresLifecycle`, `ConfiguresStorage`, `ConfiguresValidation` and `Fileables\Concerns\FiltersFiles`, kept as aliases of the new traits.
 
 ## 6.0.0 - 2026-11-29
 
@@ -19,8 +42,12 @@ The first release of the per-Laravel-major lines and a redesign of the package. 
 - The `model`, `table`, `connection`, `key_type`, `detach_on_soft_delete` and `keep_replaced_uploads` config options under `pharaonic.files`, published with the `files-config` tag.
 - English and Arabic validation messages, feature and unit test suites, PHPStan, Laravel Pint, GitHub community files, Dependabot and a CI matrix.
 
-### Changed
+### Removed
 
-- Breaking: the 3.x API (`Traits\HasFiles`, `Traits\FilesHandler`, the `$filesOptions` property, the observers and the `field`, `model_type` and `model_id` columns) is replaced. Fileables are no longer added to `$fillable` automatically, and are read with `$model->file('name')`.
-- Breaking: removing or replacing a file no longer deletes an upload the package did not create.
+- The 3.x API: `Traits\HasFiles`, `Traits\FilesHandler`, the `$files` and `$filesOptions` properties, the observers, and the `field`, `model_type` and `model_id` columns. Fileables are no longer added to `$fillable` automatically, and are read with `$model->file('name')`.
+- Deleting an upload the package did not create when its file is removed or replaced.
+
+### Compatibility
+
 - The package requires Laravel Uploader `^6.2.1` and only the `illuminate/*` components it uses, instead of `laravel/framework` and Laravel Assistant.
+- There is no automatic upgrade from 3.x or Has Images; the upgrade guide describes the manual steps.

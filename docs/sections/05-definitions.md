@@ -2,7 +2,7 @@
 
 `File::make()` returns an untyped definition. Pick a type to restrict the accepted files and unlock that type's processing:
 
-```php title="app/Models/Product.php"
+```php title="app/Product.php"
 public function fileables(): array
 {
     return [
@@ -71,7 +71,7 @@ Limits only add up, they never loosen each other:
 
 `mixed()` lists the accepted types explicitly. Each type takes an optional callback, which receives that type's definition for its own limits and processing:
 
-```php title="app/Models/Product.php"
+```php title="app/Product.php"
 use Pharaonic\Laravel\Files\Definitions\Document;
 use Pharaonic\Laravel\Files\Definitions\Image;
 use Pharaonic\Laravel\Files\Definitions\Video;

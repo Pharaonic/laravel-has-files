@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\Files\Observers;
 
 use Illuminate\Database\Eloquent\Model;
@@ -44,15 +46,16 @@ final class FilesObserver
     }
 
     /**
-     * A hard delete detaches every file. A soft delete keeps them unless
-     * `pharaonic.files.detach_on_soft_delete` is on.
+     * A permanent delete detaches every file unless
+     * `pharaonic.files.cleanup_on_force_delete` is off. A soft delete keeps
+     * them unless `pharaonic.files.cleanup_on_soft_delete` is on.
      */
     public function deleted(Model $model): void
     {
         // A hard delete marks the model as gone; a soft delete keeps it existing.
         $soft = $model->exists;
 
-        if ($soft && ! Config::detachOnSoftDelete()) {
+        if ($soft ? ! Config::cleanupOnSoftDelete() : ! Config::cleanupOnForceDelete()) {
             return;
         }
 
