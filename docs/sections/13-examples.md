@@ -6,7 +6,7 @@ The form request validates the input, and the model saves the files with the pro
 
 - ===Model
 
-  ```php title="app/Models/Product.php"
+  ```php title="app/Product.php"
   use Illuminate\Database\Eloquent\Model;
   use Pharaonic\Laravel\Files\Concerns\HasFiles;
   use Pharaonic\Laravel\Files\Contracts\HasFilesContract;
@@ -68,7 +68,7 @@ The form request validates the input, and the model saves the files with the pro
 
 `disk()`, `path()` and `visibility()` choose where the new uploads of a fileable are stored. They apply to every file of that fileable; anything not set falls back to the Uploader's config, and `path()` is relative to the Uploader's base path.
 
-```php title="app/Models/Product.php"
+```php title="app/Product.php"
 use Pharaonic\Laravel\Files\Definitions\File;
 
 public function fileables(): array
@@ -223,7 +223,7 @@ $primary = $product->file('gallery')
 
 ### 5. A media list with images, videos and PDFs
 
-```php title="app/Models/Lesson.php"
+```php title="app/Lesson.php"
 public function fileables(): array
 {
     return [

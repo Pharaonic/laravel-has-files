@@ -30,7 +30,7 @@ $product->file('gallery')->add($upload);
 
 The upload is checked like a new file (type, size and limits, from its stored MIME type and size), but it is attached as it is: it is never reprocessed or moved. Looking it up and authorizing it are your job; add a check every time it is attached with `authorizeReuse()`:
 
-```php title="app/Models/Product.php"
+```php title="app/Product.php"
 File::make('gallery')->images()->multiple()
     ->authorizeReuse(fn (Upload $upload, Product $product) => $upload->created_at->isAfter(now()->subDay())),
 ```
