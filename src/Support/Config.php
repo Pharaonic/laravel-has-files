@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\Files\Support;
 
 use Illuminate\Support\Facades\Config as Repository;
@@ -59,9 +61,30 @@ final class Config
         return $type;
     }
 
-    public static function detachOnSoftDelete(): bool
+    /**
+     * Whether a soft delete detaches the owner's files. The deprecated
+     * `detach_on_soft_delete` key still turns it on.
+     */
+    public static function cleanupOnSoftDelete(): bool
     {
-        return Repository::get('pharaonic.files.detach_on_soft_delete') === true;
+        return Repository::get('pharaonic.files.cleanup_on_soft_delete') === true
+            || Repository::get('pharaonic.files.detach_on_soft_delete') === true;
+    }
+
+    /**
+     * Whether a permanent delete detaches the owner's files. Only an explicit `false` turns it off.
+     */
+    public static function cleanupOnForceDelete(): bool
+    {
+        return Repository::get('pharaonic.files.cleanup_on_force_delete') !== false;
+    }
+
+    /**
+     * Whether Has Files dispatches its events. Only an explicit `false` turns them off.
+     */
+    public static function events(): bool
+    {
+        return Repository::get('pharaonic.files.events') !== false;
     }
 
     public static function keepReplacedUploads(): bool
