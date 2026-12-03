@@ -12,7 +12,7 @@ Has Files dispatches these events after the transaction of the change commits. A
 | `Events\FileDeactivated` | Once per file whose activation changed to inactive | `$owner`, `$file` |
 | `Events\FilesReordered` | Once per `reorder()` or move that changed the order | `$owner`, `$name` |
 
-The namespace is `Pharaonic\Laravel\Files\Events`. Processing events, `UploadProcessed` and `UploadProcessingFailed`, belong to the Uploader.
+No event is dispatched for a change that does nothing, such as disabling an inactive file. The namespace is `Pharaonic\Laravel\Files\Events`. Processing events, `UploadProcessed` and `UploadProcessingFailed`, belong to the Uploader.
 
 ```php title="app/Providers/EventServiceProvider.php"
 use Illuminate\Support\Facades\Event;
@@ -23,6 +23,26 @@ Event::listen(FileAttached::class, function (FileAttached $event) {
     Log::info('File attached', ['fileable' => $event->file->name, 'file' => $event->file->id]);
 });
 ```
+
+### Turning events off
+
+Set `events` to `false` to dispatch none of them:
+
+```php title="config/pharaonic/files.php"
+'events' => false,
+```
+
+To silence them for one piece of work, run it inside `withoutFileEvents()`, a static method every `HasFiles` model has:
+
+```php
+Product::withoutFileEvents(function () use ($product, $images) {
+    $product->file('gallery')->set($images);   // no FileAttached or FileDetached
+});
+```
+
+- It covers every model's Has Files events, not only the class you call it on, and leaves Eloquent's own model events alone.
+- The choice is made when the change is made: a change inside the callback stays silent even when your transaction commits after the callback returned.
+- Calls nest, and events come back when the callback returns or throws. It returns the callback's result.
 
 ### The files relation
 

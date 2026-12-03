@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
@@ -281,7 +283,7 @@ test('soft delete keeps the files and force delete detaches them', function () {
 });
 
 test('soft delete detaches the files when configured', function () {
-    config()->set('pharaonic.files.detach_on_soft_delete', true);
+    config()->set('pharaonic.files.cleanup_on_soft_delete', true);
     $post = Post::create(['title' => 'Hello', 'image' => $this->image()]);
 
     $post->delete();
@@ -292,6 +294,38 @@ test('soft delete detaches the files when configured', function () {
 
     $post->restore();
     $this->assertFalse($post->file('image')->exists(), 'Restoring does not bring detached files back.');
+});
+
+test('the deprecated soft delete key still detaches the files', function () {
+    config()->set('pharaonic.files.detach_on_soft_delete', true);
+    $post = Post::create(['title' => 'Hello', 'image' => $this->image()]);
+
+    $post->delete();
+
+    $this->assertTrue($post->trashed());
+    $this->assertSame(0, File::query()->count());
+});
+
+test('force delete keeps the files when cleanup is off', function () {
+    config()->set('pharaonic.files.cleanup_on_force_delete', false);
+    $post = Post::create(['title' => 'Hello', 'image' => $this->image()]);
+    $product = Product::create(['name' => 'Laptop', 'cover' => $this->image()]);
+
+    $post->forceDelete();
+    $product->delete();
+
+    $this->assertSame(2, File::query()->count(), 'Neither a force delete nor a plain delete detaches the files.');
+    $this->assertSame(2, Upload::query()->count());
+});
+
+test('soft delete cleanup does not depend on force delete cleanup', function () {
+    config()->set('pharaonic.files.cleanup_on_soft_delete', true);
+    config()->set('pharaonic.files.cleanup_on_force_delete', false);
+    $post = Post::create(['title' => 'Hello', 'image' => $this->image()]);
+
+    $post->delete();
+
+    $this->assertSame(0, File::query()->count());
 });
 
 test('replaced uploads are deleted by default', function () {
