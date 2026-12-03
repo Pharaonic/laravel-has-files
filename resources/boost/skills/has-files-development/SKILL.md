@@ -20,15 +20,17 @@ php artisan migrate
 ```
 
 ```php
+'connection' => null,               // must be the owners' connection
 'model' => \Pharaonic\Laravel\Files\Models\File::class, // a custom model must extend it
 'table' => 'files',
-'connection' => null,              // must be the owners' connection
-'key_type' => 'integer',           // integer, uuid, ulid or string: the owners' key type
-'detach_on_soft_delete' => false,  // a soft delete keeps the files by default
-'keep_replaced_uploads' => false,  // a replaced file's upload is deleted by default
+'key_type' => 'integer',            // integer, uuid, ulid or string (up to 255 characters, compared by the column's collation)
+'events' => true,                   // false turns every Has Files event off
+'cleanup_on_soft_delete' => false,  // a soft delete keeps the files by default
+'cleanup_on_force_delete' => true,  // a permanent delete detaches the files by default
+'keep_replaced_uploads' => false,   // a replaced file's upload is deleted by default
 ```
 
-`table`, `connection` and `key_type` are read when the migration runs. Storage defaults (disk, path, visibility, thumbnail size, FFmpeg, queue) are the Uploader's, in `config/pharaonic/uploader.php`.
+`detach_on_soft_delete`, the old name of `cleanup_on_soft_delete`, is deprecated and still read. `table`, `connection` and `key_type` are read when the migration runs. Storage defaults (disk, path, visibility, thumbnail size, FFmpeg, queue) are the Uploader's, in `config/pharaonic/uploader.php`.
 
 ## Declaring fileables
 
@@ -89,7 +91,7 @@ $product->save();
 | `null` | Removes it | Removes all |
 | `[]` | Refused | Removes all |
 
-Files are validated before the row is written and stored right after it. A storage failure after the row is written leaves the row: wrap the save in `DB::transaction()` when both must succeed together. A hard delete detaches every file; a soft delete keeps them unless `detach_on_soft_delete`. `replicate()` copies no files.
+Files are validated before the row is written and stored right after it. A storage failure after the row is written leaves the row: wrap the save in `DB::transaction()` when both must succeed together. A permanent delete detaches every file unless `cleanup_on_force_delete` is `false`; a soft delete keeps them unless `cleanup_on_soft_delete` is `true`. `replicate()` copies no files.
 
 ## Reading files
 
@@ -117,7 +119,7 @@ Handlers write at once and need a saved model:
 ```php
 $product->file('cover')->set($file);                  // returns Models\File
 $product->file('cover')->setMeta(['alt' => 'Front']); // throws ModelNotFoundException when empty
-$product->file('cover')->enable(); // disable(), toggle(), remove()
+$product->file('cover')->enable(); // disable(), toggle(), remove(); toggle() returns the handler: read the state with ->isActive()
 
 $product->file('gallery')->add($file);                // at the end; add($file, position: 2), prepend($file)
 $product->file('gallery')->addMany($files);           // returns a Collection
@@ -149,6 +151,8 @@ A reused upload is checked like a new file but never reprocessed or moved, and n
 ## Events and queries
 
 Events in `Pharaonic\Laravel\Files\Events`, dispatched after commit: `FileAttached`, `FileDetached`, `FileActivated`, `FileDeactivated` (`$owner`, `$file`) and `FilesReordered` (`$owner`, `$name`). Processing results are the Uploader's `UploadProcessed` and `UploadProcessingFailed`.
+
+Turn them off with the `events` option, or for one piece of work with `Model::withoutFileEvents(fn () => ...)`: it returns the callback's result, covers every model, nests, and keeps a change made inside silent when its transaction commits later. Eloquent's own model events still fire.
 
 ```php
 $products = Product::with('files')->get();       // files, uploads and thumbnails in three queries
