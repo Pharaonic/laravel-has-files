@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Pharaonic\Laravel\Files\Definitions\File as Definition;
@@ -69,4 +71,27 @@ test('the unique position index backs the lock', function () {
 
     $product->file('gallery')->reorder($product->file('gallery')->get()->modelKeys());
     $this->assertSame(1, $product->file('gallery')->count());
+});
+
+test('competing processes keep positions contiguous', function () {
+    $product = Product::create(['name' => 'Laptop']);
+    $script = dirname(__DIR__).'/Fixtures/Processes/add-files.php';
+    $processes = [];
+
+    foreach (['first', 'second', 'third'] as $label) {
+        $process = proc_open([PHP_BINARY, $script, (string) $product->id, '5', $label], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+        $this->assertIsResource($process);
+        $processes[$label] = [$process, $pipes];
+    }
+
+    foreach ($processes as $label => [$process, $pipes]) {
+        $output = stream_get_contents($pipes[1]).stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+
+        $this->assertSame(0, proc_close($process), "The {$label} writer failed: {$output}");
+    }
+
+    $positions = DB::table('files')->where('name', 'attachments')->orderBy('position')->pluck('position')->map(fn ($position) => (int) $position)->all();
+    $this->assertSame(range(1, 15), $positions, 'Fifteen files from three processes, at positions 1 to 15.');
 });
