@@ -4,25 +4,35 @@ The options live under `pharaonic.files`, published to `config/pharaonic/files.p
 
 ```php title="config/pharaonic/files.php"
 return [
+    'connection' => null,
     'model' => \Pharaonic\Laravel\Files\Models\File::class,
     'table' => 'files',
-    'connection' => null,
     'key_type' => 'integer',
-    'detach_on_soft_delete' => false,
+    'events' => true,
+    'cleanup_on_soft_delete' => false,
+    'cleanup_on_force_delete' => true,
     'keep_replaced_uploads' => false,
 ];
 ```
 
 | Option | Default | Description |
 | --- | --- | --- |
+| `connection` | `null` | The database connection; `null` is the application's default |
 | `model` | `Models\File` | The attachment model. A custom model must extend `Pharaonic\Laravel\Files\Models\File` |
 | `table` | `files` | The table of the attachment rows |
-| `connection` | `null` | The database connection; `null` is the application's default |
 | `key_type` | `integer` | The `fileable_id` column type: `integer`, `uuid`, `ulid` or `string`, matching your owners' keys |
-| `detach_on_soft_delete` | `false` | Detach the files on a soft delete too. By default a soft delete keeps them, so `restore()` brings them back |
+| `events` | `true` | Dispatch the [events](#events-and-queries) after each change commits |
+| `cleanup_on_soft_delete` | `false` | Detach the files on a soft delete too. By default a soft delete keeps them, so `restore()` brings them back |
+| `cleanup_on_force_delete` | `true` | Detach the files on a permanent delete: `forceDelete()`, or `delete()` on a model without `SoftDeletes` |
 | `keep_replaced_uploads` | `false` | Keep the upload of a replaced file, unlinked from the model. By default it is deleted; a fileable overrides this with `keepReplacedUploads()` |
 
-`table`, `connection` and `key_type` are read when the migration runs. Changing them afterwards needs a migration of your own.
+`connection`, `table` and `key_type` are read when the migration runs. Changing them afterwards needs a migration of your own.
+
+`detach_on_soft_delete`, the 11.0 name of `cleanup_on_soft_delete`, is deprecated but still read: when either is `true`, a soft delete detaches the files.
+
+### String owner keys
+
+With `key_type` set to `string`, `fileable_id` is a 255-character string column, so owner keys can be up to 255 characters. Has Files stores and compares keys exactly as the model returns them; it does not trim or change their case. The comparison follows the column's collation: on MySQL and MariaDB with Laravel's default `utf8mb4_unicode_ci` collation it ignores case, so `About` and `about` are one owner there, while PostgreSQL and SQLite compare case-sensitively. Keep owner keys in one normalized form when your engines differ.
 
 ### Connections
 
@@ -65,7 +75,7 @@ File::make('cover')
 
 Nothing is processed unless the fileable asks for it, so the thumbnail, FFmpeg and processing options apply only to fileables that call processing methods (see [Processing](#processing)). No fileable setting bypasses `max_pixels`.
 
-Has Files' own config, `config/pharaonic/files.php`, holds only the options above: the model, table, connection and key type.
+Has Files' own config, `config/pharaonic/files.php`, holds only the options above.
 
 ### A custom model
 
