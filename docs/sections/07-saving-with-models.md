@@ -42,13 +42,16 @@ Product::updateOrCreate(['name' => 'Laptop'], ['gallery' => $images]);
 
 ### Deleting models
 
-A hard delete, or `forceDelete()`, detaches every file of the model right after the row is deleted, including files of fileables you no longer declare. A soft delete keeps them, and `restore()` brings the model back with its files. To detach them on a soft delete too, turn on `detach_on_soft_delete`:
+A permanent delete, `forceDelete()` or `delete()` on a model without `SoftDeletes`, detaches every file of the model right after the row is deleted, including files of fileables you no longer declare. A soft delete keeps them, and `restore()` brings the model back with its files. Two options change this:
 
 ```php title="config/pharaonic/files.php"
-'detach_on_soft_delete' => true,
+'cleanup_on_soft_delete' => true,    // detach the files on a soft delete too
+'cleanup_on_force_delete' => false,  // keep the file rows after a permanent delete
 ```
 
-A file detached that way does not come back with `restore()`. The uploads Has Files created are deleted after the commit, once no other file uses them.
+A file detached by a soft delete does not come back with `restore()`. The uploads Has Files created are deleted after the commit, once no other file uses them. With `cleanup_on_force_delete` off, the rows of a deleted model stay in the files table, and their uploads with them, until you remove them yourself.
+
+`cleanup_on_soft_delete` replaces `detach_on_soft_delete`, which still works but is deprecated: a published config with `'detach_on_soft_delete' => true` keeps detaching on a soft delete.
 
 ### Replacing files
 
