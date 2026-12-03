@@ -10,7 +10,13 @@ With Laravel Boost in your application, run:
 php artisan boost:install
 ```
 
-Boost finds the package's guideline and skill in `vendor/` and adds them for the agents you choose. After updating the package, refresh them with:
+Boost lists the packages in `vendor/` that ship Boost resources: select `pharaonic/laravel-has-files`, and Boost adds its resources for the agents you choose. With `--no-interaction`, Boost installs only the packages already listed in `boost.json` (under `"packages"`).
+
+| Your application | Boost release | Installed from this package |
+| --- | --- | --- |
+| Laravel 13 | Boost 2.x (2.2.3 or later) | The guideline and the `has-files-development` skill |
+
+After updating the package, refresh them with:
 
 ```bash title="Terminal" no-line-numbers
 php artisan boost:update

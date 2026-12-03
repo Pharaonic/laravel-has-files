@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 test('fixtures are sniffed by content', function () {
     $this->assertSame('application/pdf', $this->pdf()->getMimeType());
     $this->assertSame('text/plain', $this->text()->getMimeType());

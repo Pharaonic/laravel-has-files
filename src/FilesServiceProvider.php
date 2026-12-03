@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\Files;
 
 use Composer\InstalledVersions;
@@ -16,20 +18,14 @@ use Pharaonic\Laravel\Uploader\Models\Upload;
 
 class FilesServiceProvider extends ServiceProvider
 {
-    /**
-     * @return void
-     */
-    public function register()
+    public function register(): void
     {
         $this->mergeConfigFrom(__DIR__.'/../config/files.php', 'pharaonic.files');
 
         $this->app->singleton(Transactions::class);
     }
 
-    /**
-     * @return void
-     */
-    public function boot()
+    public function boot(): void
     {
         if (class_exists(AboutCommand::class)) {
             AboutCommand::add('Pharaonic', fn () => [
@@ -56,7 +52,7 @@ class FilesServiceProvider extends ServiceProvider
             ], ['pharaonic', 'laravel-has-files', 'pharaonic-migrations', 'files-migrations']);
 
             $this->publishes([
-                __DIR__.'/../resources/lang' => $this->app->resourcePath('lang/vendor/files'),
+                __DIR__.'/../resources/lang' => lang_path('vendor/files'),
             ], ['pharaonic', 'laravel-has-files', 'pharaonic-translations', 'files-translations']);
         }
     }

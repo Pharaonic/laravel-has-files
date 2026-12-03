@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Database\Connection;
 use Illuminate\Support\Facades\DB;
 use Pharaonic\Laravel\Files\Support\Resolve;
