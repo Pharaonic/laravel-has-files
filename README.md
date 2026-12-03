@@ -27,6 +27,7 @@ Files are stored by [Laravel Uploader](https://pharaonic.dev/packages/laravel/up
 ## Usage
 
 ```php
+use Illuminate\Database\Eloquent\Model;
 use Pharaonic\Laravel\Files\Concerns\HasFiles;
 use Pharaonic\Laravel\Files\Contracts\HasFilesContract;
 use Pharaonic\Laravel\Files\Definitions\File;

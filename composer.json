@@ -28,7 +28,8 @@
     },
     "require": {
         "php": ">=8.2 <8.6",
-        "illuminate/console": "^12.0",
+        "composer-runtime-api": "^2.0",
+        "illuminate/container": "^12.0",
         "illuminate/contracts": "^12.0",
         "illuminate/database": "^12.0",
         "illuminate/http": "^12.0",
@@ -38,6 +39,7 @@
         "pharaonic/laravel-uploader": "^12.2.1"
     },
     "require-dev": {
+        "laravel/boost": "^1.0 || ^2.0",
         "laravel/pint": "^1.20",
         "orchestra/testbench": "^10.0",
         "pestphp/pest": "^3.8 || ^4.0",
